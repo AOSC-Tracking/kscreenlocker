@@ -130,6 +130,8 @@ set(kscreensaver_dbusXML dbus/org.kde.screensaver.xml)
 set(powerdevilpolicyagent_xml dbus/kf6_org.kde.Solid.PowerManagement.PolicyAgent.xml)
 
 set(ksld_SRCS
+   abstractlocker.cpp
+   abstractlocker.h
    emergencywindow.cpp
    globalaccel.cpp
    interface.cpp
