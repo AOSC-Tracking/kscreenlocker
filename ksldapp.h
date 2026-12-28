@@ -304,6 +304,7 @@ private:
     void updateIdleTimeout();
 
     void showLockWindow();
+    void hideLockWindow();
 
     /**
      * @brief The current state of the lock.

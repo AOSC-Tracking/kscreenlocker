@@ -362,6 +362,7 @@ void KSldApp::doUnlock()
 {
     qCDebug(KSCREENLOCKER) << "Unlocking now.";
     m_emergencyLockWindow.reset();
+    hideLockWindow();
     delete m_lockWindow;
     m_lockWindow = nullptr;
     m_lockState = Unlocked;
@@ -457,6 +458,18 @@ void KSldApp::showLockWindow()
         m_lockWindow->setGlobalAccel(m_globalAccel);
         connect(m_lockWindow, &AbstractLocker::userActivity, this, &KSldApp::userActivity, Qt::QueuedConnection);
     }
+    m_lockWindow->showLockWindow();
+}
+
+void KSldApp::hideLockWindow()
+{
+    if (!m_lockWindow) {
+        qCDebug(KSCREENLOCKER) << "No lock window to hide";
+        return;
+    }
+
+    qCDebug(KSCREENLOCKER) << "Hiding lock window";
+    m_lockWindow->hideLockWindow();
 }
 
 uint KSldApp::activeTime() const
