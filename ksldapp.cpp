@@ -439,6 +439,9 @@ void KSldApp::userActivity()
     if (isGraceTime() || !m_requirePassword) {
         unlock();
     }
+    if (m_lockWindow) {
+        Q_EMIT m_lockWindow->userActivity();
+    }
 }
 
 void KSldApp::showLockWindow()
@@ -447,6 +450,12 @@ void KSldApp::showLockWindow()
 
     if (!m_lockWindow) {
         qCDebug(KSCREENLOCKER) << "Creating lock window";
+
+        if (!m_lockWindow) {
+            return;
+        }
+        m_lockWindow->setGlobalAccel(m_globalAccel);
+        connect(m_lockWindow, &AbstractLocker::userActivity, this, &KSldApp::userActivity, Qt::QueuedConnection);
     }
 }
 
