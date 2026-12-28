@@ -95,6 +95,8 @@ void KSldApp::cleanUp()
         m_lockProcess->terminate();
     }
     delete m_lockProcess;
+    delete m_lockWindow;
+    m_lockWindow = nullptr;
 }
 
 static bool s_graceTimeKill = false;
@@ -204,6 +206,9 @@ void KSldApp::initialize()
             qCDebug(KSCREENLOCKER, "Trying to lock again with software rendering (%d/4).", m_greeterCrashedCounter);
             setForceSoftwareRendering(true);
             startLockProcess(EstablishLock::Immediate);
+        } else if (m_lockWindow) {
+            qCWarning(KSCREENLOCKER) << "Everything else failed. Need to put Greeter in emergency mode.";
+            m_lockWindow->emergencyShow();
         } else if (!m_emergencyLockWindow) {
             qCWarning(KSCREENLOCKER) << "Everything else failed. Need to put Greeter in emergency mode.";
             m_emergencyLockWindow = std::make_unique<EmergencyWindow>();
@@ -340,6 +345,7 @@ void KSldApp::lock(EstablishLock establishLock)
     m_lockedTimer.restart();
 
     setForceSoftwareRendering(false);
+    showLockWindow();
     // start unlock screen process
     startLockProcess(establishLock);
 
@@ -356,6 +362,8 @@ void KSldApp::doUnlock()
 {
     qCDebug(KSCREENLOCKER) << "Unlocking now.";
     m_emergencyLockWindow.reset();
+    delete m_lockWindow;
+    m_lockWindow = nullptr;
     m_lockState = Unlocked;
     m_lockedTimer.invalidate();
     m_greeterCrashedCounter = 0;
@@ -430,6 +438,15 @@ void KSldApp::userActivity()
 
     if (isGraceTime() || !m_requirePassword) {
         unlock();
+    }
+}
+
+void KSldApp::showLockWindow()
+{
+    qCDebug(KSCREENLOCKER) << "Showing lock window";
+
+    if (!m_lockWindow) {
+        qCDebug(KSCREENLOCKER) << "Creating lock window";
     }
 }
 

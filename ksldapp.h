@@ -22,6 +22,7 @@ class PowerManagementInhibition;
 
 namespace ScreenLocker
 {
+class AbstractLocker;
 
 /**
  * Enum for the different ways to establish a lock.
@@ -302,6 +303,8 @@ private:
 
     void updateIdleTimeout();
 
+    void showLockWindow();
+
     /**
      * @brief The current state of the lock.
      */
@@ -316,6 +319,8 @@ private:
      * The lock window used to display the "The screen locker is broken" message
      **/
     std::unique_ptr<EmergencyWindow> m_emergencyLockWindow;
+
+    AbstractLocker *m_lockWindow = nullptr;
 
     /**
      * Timer to measure how long the screen is locked.
